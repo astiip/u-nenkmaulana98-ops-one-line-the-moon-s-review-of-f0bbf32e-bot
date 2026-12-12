@@ -1,28 +1,24 @@
-"""One Line: The Moon's Review of Earth.
-
-Writes one line (at most 140 characters) to /output/entry.txt: the Moon,
-after four billion years of dragging Earth's oceans around, reviewing the
-one species that finally looked back at it.
-"""
-
+# The Moon has hauled Earth's seas back and forth for ages.
+# Its verdict on the species that finally stared back is below.
 import os
 
-ENTRY = (
+LINE = (
     "Four billion years dragging your oceans around, and the first species "
     "to look back at me just wanted a better selfie."
 )
 
 
-def main() -> None:
-    if not 1 <= len(ENTRY) <= 140:
-        raise SystemExit("entry is %d chars, outside the 1-140 gate" % len(ENTRY))
-    if not ENTRY.strip() or "\n" in ENTRY.strip():
-        raise SystemExit("entry must be one non-blank line")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print("wrote /output/entry.txt (%d chars)" % len(ENTRY))
+def emit():
+    # Gate guard: exactly one non-blank line, capped at 140 chars.
+    assert LINE.strip() and "\n" not in LINE
+    assert 1 <= len(LINE) <= 140, len(LINE)
+    folder = "/output"
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+    print(len(LINE), "chars ->", target)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
